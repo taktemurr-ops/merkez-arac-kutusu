@@ -13,285 +13,285 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 26f8d9cfba86ce95784b7c14fd0d092542169c76
+      ref: ce302f89b16086124bb2d91c75d0b2365e851239
   # Araçların ortak motoru
   arac_motoru:
     git:
       url: https://github.com/taktemurr-ops/arac-motoru
-      ref: d69636963cdad551f65c76a444c4d90efbae07ea
+      ref: 5e4284174340f63e720b04edfbb76dca379c9fe6
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_hesap_makinesi:
     git:
       url: https://github.com/taktemurr-ops/uyg-hesap-makinesi
-      ref: dc7ac65a458b8a06d0195fb710973f8bdbb1bb51
+      ref: fac6ae7124be71b5be3e053a99dcaacc868e3572
   uyg_bilimsel_hesap_makinesi:
     git:
       url: https://github.com/taktemurr-ops/uyg-bilimsel-hesap-makinesi
-      ref: c1c9d4d1554c56cfee5510cc9dbf8c2ea7f966c3
+      ref: f7080ba9c71839e78640634718bda55f70f4d2e1
   uyg_birim_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-birim-cevirici
-      ref: c85ba7b5574f2c27589e7ab3cce9ef7ebe21ae3d
+      ref: eadeec953437d4ee50a14f5f4afda6b000cd22b6
   uyg_doviz_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-doviz-cevirici
-      ref: c7382fcb1267906549a73f3939e7c879b619a235
+      ref: dab2418d9afd3a2856c3bd13e82fca2a3960e233
   uyg_el_feneri:
     git:
       url: https://github.com/taktemurr-ops/uyg-el-feneri
-      ref: c15ff8e62b8697fd54543a3074eb5b5f470de2cb
+      ref: 7519c9cfb165225e91f65a18f7d5e751874ef3f4
   uyg_qr_ve_barkod_okuyucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-qr-ve-barkod-okuyucu
-      ref: 79025167523e1b29d6a519847984abc8b9da02f5
+      ref: 943d4b38b4334c7a63260341667b3bbee4f51a35
   uyg_qr_olusturucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-qr-olusturucu
-      ref: 2cd3eacfd5828a4b47068eb7113b4acffcc8ee8f
+      ref: c7cb2a19b42b548b5a5a123682671f31751091a5
   uyg_pusula:
     git:
       url: https://github.com/taktemurr-ops/uyg-pusula
-      ref: 2d0bb60ec4ab82a381f0e1592ee99ab9e75c8783
+      ref: d5442c828ebdd81ee2eabf3a9d180713b7c61c7c
   uyg_su_terazisi:
     git:
       url: https://github.com/taktemurr-ops/uyg-su-terazisi
-      ref: 5179b13862003b2f9bae0e6f7c1ef1f01a27e6e7
+      ref: 1494eb9830ebdbd5f32ffce17a2661b3d0fd1dfb
   uyg_cetvel_ve_olcum:
     git:
       url: https://github.com/taktemurr-ops/uyg-cetvel-ve-olcum
-      ref: 9f1f9be5b032c1dbe02d32e98465fdaddf63f1b1
+      ref: 3eca1566b3a2b84d71be13c08ecc5ae2f687cd56
   uyg_ses_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-ses-olcer
-      ref: e71411ac352f69e7ce5863fddf797f84cce45bdf
+      ref: d94153c756e09c4c6c60dd55fc60f7607e8d73e9
   uyg_buyutec:
     git:
       url: https://github.com/taktemurr-ops/uyg-buyutec
-      ref: c6f5a92626aa733678aa50d9aec1ba14e9328766
+      ref: dadfd4df18bc38503e4259b79ac7f6fa259d029e
   uyg_ayna:
     git:
       url: https://github.com/taktemurr-ops/uyg-ayna
-      ref: c64608ae83427ca670299b845c4b9b4b7b97514e
+      ref: c2c6d9c7cb40d14bbe162171e30ddbd8cbee6d3f
   uyg_gps_hiz_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-gps-hiz-olcer
-      ref: 7a43ddf70118a9d5952182484cccc22d57cf84e1
+      ref: f749aa2deb69c479127e80a4a11a4615575a3b52
   uyg_rakim_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-rakim-olcer
-      ref: 4c539aa2a1a28089eded271b3903d025ada0905e
+      ref: 16a05880064e42e0c2aeed98332cee2474f718d8
   uyg_zar_yazi_tura_rastgele_sayi:
     git:
       url: https://github.com/taktemurr-ops/uyg-zar-yazi-tura-rastgele-sayi
-      ref: b624c8071f24442959c0afcf98bc2e5b3037495a
+      ref: c2668d0e4d4c9c97a4c24e587732a2af05aa3e06
   uyg_karar_carki:
     git:
       url: https://github.com/taktemurr-ops/uyg-karar-carki
-      ref: 225de909417871e7f3bba034d0a72d2dfcc4241c
+      ref: 335761b7379b7fb825640741bab33580ba304f21
   uyg_kronometre:
     git:
       url: https://github.com/taktemurr-ops/uyg-kronometre
-      ref: 9c825933d932fc2577414b89a3e56f1dc93f7eb6
+      ref: 23f5265e482b56fda3e09bdd88217368db99c1cf
   uyg_zamanlayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-zamanlayici
-      ref: e02167f00acc3863d9adf04a3b692c2897e67240
+      ref: fd6f01e8e4fba62c7bf7ce8ec7d391a1584f8ac5
   uyg_alarm_saati:
     git:
       url: https://github.com/taktemurr-ops/uyg-alarm-saati
-      ref: d263662e154af157cb813897dcada67cc864448d
+      ref: cf6893eee653919e9154b0492145ccfc1d0cfb20
   uyg_dunya_saati:
     git:
       url: https://github.com/taktemurr-ops/uyg-dunya-saati
-      ref: 1503f1d130b9cc992da226b7865a3df88aed452c
+      ref: 0ebe65cb8854fd7d8df6b4a02a5c874e2c54141f
   uyg_geri_sayim:
     git:
       url: https://github.com/taktemurr-ops/uyg-geri-sayim
-      ref: 8b1ba364577f18aed60e8dffb1467e6b951a6e2f
+      ref: c1dfa5f88379e859a7c9aec5497f5698399e62e1
   uyg_metronom:
     git:
       url: https://github.com/taktemurr-ops/uyg-metronom
-      ref: 5120a3282373de2ec68fb25885040d655aada066
+      ref: a2a5fcc9f7a833875254e310fd61d03acca65c1b
   uyg_enstruman_akort:
     git:
       url: https://github.com/taktemurr-ops/uyg-enstruman-akort
-      ref: 81787306eb7152b940c130be2261c936a80318e8
+      ref: 2cf99caec56f2c42465f7378030096674028d4a1
   uyg_dosya_yoneticisi:
     git:
       url: https://github.com/taktemurr-ops/uyg-dosya-yoneticisi
-      ref: 135eae43adce3412a32c0345cebd434bff8ab1ec
+      ref: 6a62c67fa12a7526c8754eb134714094cf8a2d29
   uyg_pil_ve_cihaz_bilgisi:
     git:
       url: https://github.com/taktemurr-ops/uyg-pil-ve-cihaz-bilgisi
-      ref: ac2d31e674b99342562c24986ddd12181ffb4ae0
+      ref: 767006dca80136bf84f5aa74d223f6795b54b3df
   uyg_sayac:
     git:
       url: https://github.com/taktemurr-ops/uyg-sayac
-      ref: 4c83cbad85f7e5d86f425e903720cb69d467bb69
+      ref: a5b5e85b41e5bc70f4cb38654d53594f1a62c297
   uyg_skor_tutucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-skor-tutucu
-      ref: 197d1615b954bce249e9f8aa8048b1ff38cd23c9
+      ref: b73e862699710c816ee3ff6b9e5f32647de28b34
   uyg_barometre:
     git:
       url: https://github.com/taktemurr-ops/uyg-barometre
-      ref: a3cbe0112b39ea2acf852b518d3ae407c7506734
+      ref: 24f16277d9c986b5d493f425839f91714edbe0fe
   uyg_isik_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-isik-olcer
-      ref: b7b69aa73e6c20ab61702574b992472c0f42fea0
+      ref: fee79e535439451918a5ff4fb80e50d38be7c8e3
   uyg_titresim_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-titresim-olcer
-      ref: 30208ecb430c65268e33adf47d7d651ad670b82c
+      ref: e55983a873ffccc8f01402c49ed1e684cf14ed84
   uyg_metal_dedektoru:
     git:
       url: https://github.com/taktemurr-ops/uyg-metal-dedektoru
-      ref: bd41eb7d3af299e54f5ec79de9a01a8161e863a2
+      ref: 978b1cc8515f64eca503cef9131b31eb1559ed9b
   uyg_aci_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-aci-olcer
-      ref: 69840a99c8de7a492b66ece309edbc054adad440
+      ref: b481a0951a6b21f9ad9e1202bbb34500347a190a
   uyg_mesafe_ve_yukseklik_olcer:
     git:
       url: https://github.com/taktemurr-ops/uyg-mesafe-ve-yukseklik-olcer
-      ref: 10c7817e36dc4ac551727848cf64be80265c59f2
+      ref: 8ba6d4386a6c863fee5c43f023f948bb90348062
   uyg_kameradan_renk_secici:
     git:
       url: https://github.com/taktemurr-ops/uyg-kameradan-renk-secici
-      ref: 9cd1ff8d39ee49f53a3cadc7ee4bddd0c0e2df20
+      ref: 62573583db349780e203bb030e7d30c30a869a2f
   uyg_mors_kodu:
     git:
       url: https://github.com/taktemurr-ops/uyg-mors-kodu
-      ref: 5a7d7ba2e6485b011cc6d239d58599d084d3fdc1
+      ref: a31614ee5fe813ae0b182f2164eeb37861447997
   uyg_ekran_ve_olu_piksel_testi:
     git:
       url: https://github.com/taktemurr-ops/uyg-ekran-ve-olu-piksel-testi
-      ref: d94671eb94441862c45afcc2860fdc818d7b4cf5
+      ref: d46ff7541077c2f43e14ef6cb2979657d490c454
   uyg_hoparlor_temizleme:
     git:
       url: https://github.com/taktemurr-ops/uyg-hoparlor-temizleme
-      ref: ba50658627170fe263503242cc5dbc5e03de6b6f
+      ref: 3a33c27b05d70c9564a4b12566412561ac4d353d
   uyg_dokunmatik_ve_tus_testi:
     git:
       url: https://github.com/taktemurr-ops/uyg-dokunmatik-ve-tus-testi
-      ref: 298096c7ef9d1752b0fef622b6c1428c353bfe03
+      ref: 607e6c362424e7d6f50d620ea05b960ab53faf35
   uyg_gece_masa_saati:
     git:
       url: https://github.com/taktemurr-ops/uyg-gece-masa-saati
-      ref: 9bde71f15e9b8b3e6e3d239e96c631933d28ad79
+      ref: e598eb809ff8ede9586306fa9aa88dc86913df96
   uyg_takvim_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-takvim-cevirici
-      ref: c61487f7c8f70ebcd0e74bc1d7dd10145c3b3a64
+      ref: 8722c7e7dc77768156f554528f4863fea1aba80b
   uyg_yas_ve_tarih_farki:
     git:
       url: https://github.com/taktemurr-ops/uyg-yas-ve-tarih-farki
-      ref: deae235156403b3bd9c384330d5f78faf142af67
+      ref: 329f9b8cc7aa63fd62385e0c45380db1ca4f684c
   uyg_roma_rakami_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-roma-rakami-cevirici
-      ref: b82dd34943d5042c9922e68dfc314b6978df2166
+      ref: 92a09f0092373d509f63e3f66da1e213b520f35d
   uyg_sayi_tabani_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-sayi-tabani-cevirici
-      ref: 1c4352fb33651c0325a7d1d01184a0a8ff9abd0b
+      ref: 1f79c227654f2ee41505935e05e3f44fd83ebebe
   uyg_yuzde_ve_kesir_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-yuzde-ve-kesir-hesaplayici
-      ref: 6e8bdd90ce88997eb2a422a598c55ccdd2dc35e5
+      ref: 02c409992ebf3e0696685b17fbd6f8ec2aa6226d
   uyg_denklem_cozucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-denklem-cozucu
-      ref: 44410b02659bef11e6703d9d8bb97afff420f1f1
+      ref: 8c16540353ea7c69e16ec432d0a629f7a4835704
   uyg_grafik_cizen_hesap_makinesi:
     git:
       url: https://github.com/taktemurr-ops/uyg-grafik-cizen-hesap-makinesi
-      ref: 60d56bf017c8bf83326323e97ce4075b0f5cc58d
+      ref: 3889e943e4aa356caa577578b1151cc79aef7a36
   uyg_matris_ve_istatistik_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-matris-ve-istatistik-hesaplayici
-      ref: 46f532335699807503828e56092f63a5bdb4c57b
+      ref: 00345822a21bae2b61a81f3f5cde4b6f2ea470c7
   uyg_elektrik_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-elektrik-hesaplayici
-      ref: dd7ce8b09ecc1ed43ac1ee9481ed20acf93674a6
+      ref: 8775a99b09ddbc87c4dafb5e359ec2cb8250112e
   uyg_boya_ve_fayans_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-boya-ve-fayans-hesaplayici
-      ref: 3a922db8e4666ae8b520e6bbdf049d50dcbd1148
+      ref: 648a1f5ade91f39466c8a7213d53b67c7b8a9802
   uyg_mutfak_olcu_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-mutfak-olcu-cevirici
-      ref: c0613681eadfdaefe5f26400b2c8f18ce5f9611f
+      ref: 9d15ff2c087a936d976e245765af4a365a5bac79
   uyg_beden_ve_ayakkabi_numarasi_cevirici:
     git:
       url: https://github.com/taktemurr-ops/uyg-beden-ve-ayakkabi-numarasi-cevirici
-      ref: cc713d08f6769f994b080a38143a7f634b7cb178
+      ref: a642c1e524d5c3855ad4e21bf6a45f6e7b180646
   uyg_lastik_ebati_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-lastik-ebati-hesaplayici
-      ref: 2a4515fd331459b72b41f00e133dbd3befd4fcde
+      ref: 07c5b600888844abc0140a9bbe9c32a568f34a6b
   uyg_yakit_tuketimi_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-yakit-tuketimi-hesaplayici
-      ref: a3355a4469682c9923d9b3bc6f3f55e57bd16f96
+      ref: fe9e1c3341a12a690e195aa1f1bfd13fe9ebea5f
   uyg_rastgele_isim_ve_takim_secici:
     git:
       url: https://github.com/taktemurr-ops/uyg-rastgele-isim-ve-takim-secici
-      ref: f6b2213f47ebf00faa0139bb57d74de55123eaeb
+      ref: 707c2314d97a4f5b5335b6d64d5212c1a778aa2a
   uyg_not_ortalamasi_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-not-ortalamasi-hesaplayici
-      ref: d05272787dd57fe07765bba09c214d7cd49aa41b
+      ref: 72414128c3a90cfe93c4008f1051ced349bece15
   uyg_maas_net_brut_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-maas-net-brut-hesaplayici
-      ref: 0984a97e72d474d0357e1268ccedd7b65768b7fc
+      ref: 0b2631b0d233e742fb838ecfea0e7e8ec494f698
   uyg_kidem_ve_ihbar_tazminati_hesaplayici:
     git:
       url: https://github.com/taktemurr-ops/uyg-kidem-ve-ihbar-tazminati-hesaplayici
-      ref: d88fdac1ec3ed063308a9f6ffb6c475548e40d2d
+      ref: 82f1216b9e6918ebc78791527d779bbfb1d3159f
   uyg_sifre_uretici:
     git:
       url: https://github.com/taktemurr-ops/uyg-sifre-uretici
-      ref: c3b52571ba2634b02f8d0b4e277c04c5ebd2f2dd
+      ref: 9e21dbc414dc7a8593ab2110842d485390f70265
   uyg_sos_feneri_ve_acil_durum:
     git:
       url: https://github.com/taktemurr-ops/uyg-sos-feneri-ve-acil-durum
-      ref: 3c00f8d1145fd36755201ab0f38891fd1921a93d
+      ref: e54f46b655b4ccb70dc70096fdf62e9a27dda870
   uyg_ton_ureteci:
     git:
       url: https://github.com/taktemurr-ops/uyg-ton-ureteci
-      ref: 6ffa792fbe36e01db484bee83847fcd99bdb7d35
+      ref: cf4c205398cf70738cd7dd8b8ee8be4d903f9849
   uyg_nfc_okuyucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-nfc-okuyucu
-      ref: 04579c25b9f7941dddbebb961b8142458263fe43
+      ref: 83584b1b1a6f2091a4ebc29b5062742e964aeea4
   uyg_ag_bilgisi:
     git:
       url: https://github.com/taktemurr-ops/uyg-ag-bilgisi
-      ref: c5247dd4ddf9f2f38473391cc92c5b7403bcdd16
+      ref: 4cfa452c2271397695764d9e4236a85e260f898b
   uyg_goz_koruma_filtresi:
     git:
       url: https://github.com/taktemurr-ops/uyg-goz-koruma-filtresi
-      ref: ed03b7c928d7d2f4ed9a0836537e1bc773065ead
+      ref: 3caf7b35cb8a9f10c625ce849c79944c7f1686dd
   uyg_alkisla_telefonu_bul:
     git:
       url: https://github.com/taktemurr-ops/uyg-alkisla-telefonu-bul
-      ref: 425867fb4c5b1ededaa4eb28cbb2473661ea966c
+      ref: 8f9eb45c05bcb1eb0ffa8581fcb9686ec76e3e42
   uyg_kizilotesi_kumanda:
     git:
       url: https://github.com/taktemurr-ops/uyg-kizilotesi-kumanda
-      ref: a2a6fc3ded72037d3de4c5a0d695f022fa9e6004
+      ref: de3c8ca859d6e9c72cc5efc843c6fb10b6e3c0c5
   uyg_bluetooth_bulucu:
     git:
       url: https://github.com/taktemurr-ops/uyg-bluetooth-bulucu
-      ref: dbef7b2d1f6760a62a31563806a633c920eb92aa
+      ref: f990f58c2a9c978f4b9e242d62da9593e7cac0e4
   uyg_arsiv_acici:
     git:
       url: https://github.com/taktemurr-ops/uyg-arsiv-acici
-      ref: f8c3f4f8bec8ce34e289ea2534f5613593215a65
+      ref: fb910ba8d7e58d27aa1cccc4257c3e123d8de842
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^2.6.1
@@ -305,11 +305,11 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 26f8d9cfba86ce95784b7c14fd0d092542169c76
+      ref: ce302f89b16086124bb2d91c75d0b2365e851239
   arac_motoru:
     git:
       url: https://github.com/taktemurr-ops/arac-motoru
-      ref: d69636963cdad551f65c76a444c4d90efbae07ea
+      ref: 5e4284174340f63e720b04edfbb76dca379c9fe6
 
 dev_dependencies:
   flutter_test:
