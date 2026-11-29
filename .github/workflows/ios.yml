@@ -39,7 +39,9 @@ jobs:
           cache: true
       - run: |
           flutter create --platforms=android,ios,web --org com.gamestudio100 --project-name merkez_arac_kutusu .
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document --user-install
           python tool/patch_platforms.py
+          grep -q StudioShortcuts.swift ios/Runner.xcodeproj/project.pbxproj || { echo "Siri kısayolları Runner hedefine eklenemedi"; exit 1; }
           # Sosyal özellikler: davet bağlantıları ve yerel ağ izni (studio-core tool/social_platforms.py; eski çekirdekte yoksa atlanır)
           [ -f .dart_tool/package_config.json ] || flutter pub get
           SC=$(python3 -c "import json,os;from urllib.parse import urlparse,unquote;c=json.load(open('.dart_tool/package_config.json'));u=[p['rootUri'] for p in c['packages'] if p['name']=='studio_core'];u=u[0] if u else '';p=unquote(urlparse(u).path) if u.startswith('file:') else (os.path.normpath(os.path.join('.dart_tool',u)) if u else '');print(p)")
