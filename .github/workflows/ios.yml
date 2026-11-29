@@ -39,7 +39,9 @@ jobs:
           cache: true
       - run: |
           flutter create --platforms=android,ios,web --org com.gamestudio100 --project-name merkez_arac_kutusu .
+          gem list -i xcodeproj >/dev/null || gem install xcodeproj --no-document --user-install
           python tool/patch_platforms.py
+          grep -q StudioShortcuts.swift ios/Runner.xcodeproj/project.pbxproj || { echo "Siri kısayolları Runner hedefine eklenemedi"; exit 1; }
           flutter pub get
           dart run flutter_launcher_icons
           dart run flutter_native_splash:create
