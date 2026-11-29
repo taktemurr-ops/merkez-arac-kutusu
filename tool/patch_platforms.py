@@ -355,8 +355,31 @@ def android_backup():
         write(man, s)
 
 
+# Google Asistan App Actions ve Siri App Shortcuts ("hesap makinesini aç").
+# Kaynak: studio-core tool/app_actions.py (kopya). Ad: İngilizce, Türkçe.
+APP_ACTIONS = [
+    ("uyg-hesap-makinesi", "Calculator", "Hesap makinesi"),
+    ("uyg-birim-cevirici", "Unit converter", "Birim çevirici"),
+    ("uyg-el-feneri", "Flashlight", "El feneri"),
+    ("uyg-qr-ve-barkod-okuyucu", "QR scanner", "QR okuyucu"),
+    ("uyg-pusula", "Compass", "Pusula"),
+    ("uyg-kronometre", "Stopwatch", "Kronometre"),
+    ("uyg-zamanlayici", "Timer", "Zamanlayıcı"),
+    ("uyg-sayac", "Tally counter", "Sayaç"),
+]
+
+
+def app_actions():
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import app_actions as aa
+    aa.android(".", APP_ACTIONS)
+    aa.ios(".", APP_ACTIONS)
+
+
 if __name__ == "__main__":
     android()
+    app_actions()
     android_backup()
     ios()
     ios_entitlements()
