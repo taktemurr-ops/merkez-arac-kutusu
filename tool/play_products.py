@@ -103,11 +103,11 @@ def build_product(play, pkg, sku):
 
 def upsert(play, pkg, sku):
     body, rver = build_product(play, pkg, sku)
-    play.call("PATCH", f"{BASE}/{pkg}/onetimeproducts/{sku}",
+    play.call("PATCH", f"{BASE}/{pkg}/oneTimeProducts/{sku}",
               params={"allowMissing": "true", "updateMask": "listings,purchaseOptions",
                       "regionsVersion.version": rver},
               json=body)
-    play.call("POST", f"{BASE}/{pkg}/onetimeproducts/{sku}/purchaseOptions:batchUpdateStates",
+    play.call("POST", f"{BASE}/{pkg}/oneTimeProducts/{sku}/purchaseOptions:batchUpdateStates",
               json={"requests": [{"activatePurchaseOptionRequest": {
                   "packageName": pkg, "productId": sku, "purchaseOptionId": "default"}}]})
 
@@ -118,7 +118,7 @@ def main():
     if "--probe" in sys.argv:
         pkg = "com.gamestudio100.merkez_bosta_ve_simulasyon"
         try:
-            print("PROBE list", str(play.call("GET", f"{BASE}/{pkg}/onetimeproducts"))[:400])
+            print("PROBE list", str(play.call("GET", f"{BASE}/{pkg}/oneTimeProducts"))[:400])
             body, rver = build_product(play, pkg, "remove_ads")
             print("PROBE body regions", len(body["purchaseOptions"][0]["regionalPricingAndAvailabilityConfigs"]), rver)
             upsert(play, pkg, "remove_ads")
