@@ -71,8 +71,14 @@ class Play:
 
 def build_product(play, pkg, sku):
     tr_t, tr_d, en_t, en_d, tl, usd = PRODUCTS[sku]
-    conv = play.call("POST", f"{BASE}/{pkg}/pricing:convertRegionPrices",
-                     json={"price": money("TRY", tl)})
+    try:
+        conv = play.call("POST", f"{BASE}/{pkg}/pricing:convertRegionPrices",
+                         json={"price": money("TRY", tl)})
+    except RuntimeError as e:
+        if not str(e).startswith("403"):
+            raise
+        # Fiyat dönüştürme izni yoksa: yalnız Türkiye (TRY) ve ABD (USD).
+        conv = {"convertedRegionPrices": {"TR": {"price": money("TRY", tl)}, "US": {"price": money("USD", usd)}}}
     configs = []
     for region, rp in sorted(conv.get("convertedRegionPrices", {}).items()):
         price = rp["price"]
