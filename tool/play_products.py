@@ -77,10 +77,16 @@ def main():
                 print("DRY", pkg, sku)
                 continue
             try:
-                api.inappproducts().patch(
-                    packageName=pkg, sku=sku, body=b,
-                    allowMissing=True, autoConvertMissingPrices=True).execute()
-                print("TAMAM", pkg, sku)
+                try:
+                    api.inappproducts().insert(
+                        packageName=pkg, body=b, autoConvertMissingPrices=True).execute()
+                    print("TAMAM (yeni)", pkg, sku)
+                except HttpError as e:
+                    if e.resp.status != 409 and "already exists" not in str(e).lower():
+                        raise
+                    api.inappproducts().patch(
+                        packageName=pkg, sku=sku, body=b, autoConvertMissingPrices=True).execute()
+                    print("TAMAM (güncellendi)", pkg, sku)
                 ok += 1
             except HttpError as e:
                 msg = str(e)
