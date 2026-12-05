@@ -119,6 +119,11 @@ def main():
         pkg = "com.gamestudio100.merkez_bosta_ve_simulasyon"
         try:
             print("PROBE list", str(play.call("GET", f"{BASE}/{pkg}/oneTimeProducts"))[:400])
+            try:
+                c = play.call("POST", f"{BASE}/{pkg}/pricing:convertRegionPrices", json={"price": money("TRY", "99.99")})
+                print("PROBE convert OK", len(c.get("convertedRegionPrices", {})))
+            except Exception as e:  # noqa: BLE001
+                print("PROBE convert HATA", str(e)[:200])
             body, rver = build_product(play, pkg, "remove_ads")
             print("PROBE body regions", len(body["purchaseOptions"][0]["regionalPricingAndAvailabilityConfigs"]), rver)
             upsert(play, pkg, "remove_ads")
