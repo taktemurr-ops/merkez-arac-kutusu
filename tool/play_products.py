@@ -109,7 +109,7 @@ def build_product(play, pkg, sku):
 
 def upsert(play, pkg, sku):
     body, rver = build_product(play, pkg, sku)
-    play.call("PATCH", f"{BASE}/{pkg}/oneTimeProducts/{sku}",
+    play.call("PATCH", f"{BASE}/{pkg}/onetimeproducts/{sku}",
               params={"allowMissing": "true", "updateMask": "listings,purchaseOptions",
                       "regionsVersion.version": rver},
               json=body)
