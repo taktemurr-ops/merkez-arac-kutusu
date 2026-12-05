@@ -19,7 +19,7 @@ void main() {
     }
   });
 
-  testWidgets('merkez açılır ve "68 Uygulama" yazar', (tester) async {
+  testWidgets('merkez (koşullar ve giriş sonrası) açılır (68 uygulama)', (tester) async {
     final s = AppServices(hubId: hubConfig.hubId, backend: MemoryBackend(), ads: NoAdsService(), purchases: NoPurchaseService());
     await s.load();
     await s.setConsent(false);
@@ -29,7 +29,15 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(AppHubApp(config: hubConfig, services: s));
     await tester.pumpAndSettle();
-    expect(find.text(appTx('n_apps', 'tr', {'n': 68})), findsOneWidget);
+    // Yeni tasarım: önce Kullanım ve Gizlilik Koşulları, sonra Giriş ekranı, sonra merkez.
+    expect(find.byKey(const ValueKey('rd-terms-accept')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('rd-terms-accept')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('rd-splash')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('rd-start')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('rd-shell')), findsOneWidget);
+    expect(hubConfig.tools.length, 68);
     expect(tester.takeException(), isNull);
   });
 }
