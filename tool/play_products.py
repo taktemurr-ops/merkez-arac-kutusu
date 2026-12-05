@@ -65,7 +65,7 @@ class Play:
     def call(self, method, url, **kw):
         r = self.s.request(method, url, timeout=60, **kw)
         if r.status_code >= 400:
-            raise RuntimeError(f"{r.status_code} {r.text[:600]}")
+            raise RuntimeError(f"{r.status_code} {method} {url.split('/applications/')[-1]} {r.text[:300]}")
         return r.json() if r.text else {}
 
 
