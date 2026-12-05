@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Yalnızca listele, değişiklik yapma"
+        description: "Yalnızca erişim denetimi (değişiklik yapmaz)"
         type: boolean
         default: false
 
@@ -28,4 +28,4 @@ jobs:
           PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
           DRY: ${{ inputs.dry_run }}
         run: |
-          if [ "$DRY" = "true" ]; then python tool/play_products.py --dry-run; else python tool/play_products.py; fi
+          if [ "$DRY" = "true" ]; then python tool/play_products.py --probe; else python tool/play_products.py; fi

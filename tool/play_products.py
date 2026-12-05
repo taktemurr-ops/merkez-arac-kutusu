@@ -68,6 +68,18 @@ def main():
     creds = service_account.Credentials.from_service_account_info(
         info, scopes=["https://www.googleapis.com/auth/androidpublisher"])
     api = build("androidpublisher", "v3", credentials=creds, cache_discovery=False)
+    if "--probe" in sys.argv:
+        pkg = "com.gamestudio100.merkez_bosta_ve_simulasyon"
+        for label, fn in [
+            ("inappproducts.list", lambda: api.inappproducts().list(packageName=pkg).execute()),
+            ("onetimeproducts.list", lambda: api.monetization().onetimeproducts().list(packageName=pkg).execute()),
+            ("edits.insert", lambda: api.edits().insert(packageName=pkg, body={}).execute()),
+        ]:
+            try:
+                print("PROBE", label, "OK", str(fn())[:300])
+            except Exception as e:  # noqa: BLE001
+                print("PROBE", label, "HATA", str(e)[:400])
+        return 0
     ok = fail = skip = 0
     for name, skus in PACKAGES.items():
         pkg = "com.gamestudio100.merkez_" + name
