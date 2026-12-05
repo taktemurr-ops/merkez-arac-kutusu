@@ -124,6 +124,19 @@ def main():
     if "--probe" in sys.argv:
         pkg = "com.gamestudio100.merkez_bosta_ve_simulasyon"
         try:
+            d = play.s.get("https://androidpublisher.googleapis.com/$discovery/rest?version=v3", timeout=60).json()
+            r = d["resources"]["monetization"]["resources"]["onetimeproducts"]
+            for k, v in r["methods"].items():
+                print("PROBE path", k, v["httpMethod"], v["flatPath"], sorted(v.get("parameters", {})))
+            for k, v in r.get("resources", {}).get("purchaseOptions", {}).get("methods", {}).items():
+                print("PROBE path PO", k, v["httpMethod"], v["flatPath"])
+            sch = d["schemas"]
+            for n in ["OneTimeProductPurchaseOption", "OneTimeProductBuyPurchaseOption", "RegionalPricingAndAvailabilityConfig", "OneTimeProductPurchaseOptionNewRegionsConfig", "ActivatePurchaseOptionRequest", "UpdatePurchaseOptionStateRequest"]:
+                if n in sch:
+                    print("PROBE schema", n, sorted(sch[n].get("properties", {})))
+        except Exception as e:  # noqa: BLE001
+            print("PROBE disc HATA", str(e)[:200])
+        try:
             print("PROBE list", str(play.call("GET", f"{BASE}/{pkg}/oneTimeProducts"))[:400])
             try:
                 c = play.call("POST", f"{BASE}/{pkg}/pricing:convertRegionPrices", json={"price": money("TRY", "99.99")})
