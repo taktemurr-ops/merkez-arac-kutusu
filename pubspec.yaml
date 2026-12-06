@@ -13,7 +13,7 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 36ce93dc8a8e3e9732075ed62c473542c44c970b
+      ref: 4a1b380cf0c923fb007612eb7b0e3ac87531e485
   # Araçların ortak motoru
   arac_motoru:
     git:
@@ -305,7 +305,7 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 36ce93dc8a8e3e9732075ed62c473542c44c970b
+      ref: 4a1b380cf0c923fb007612eb7b0e3ac87531e485
   arac_motoru:
     git:
       url: https://github.com/taktemurr-ops/arac-motoru
