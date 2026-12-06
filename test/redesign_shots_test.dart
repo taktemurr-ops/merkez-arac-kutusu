@@ -5,6 +5,7 @@
 @Tags(['boyut'])
 library;
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -23,6 +24,19 @@ import 'package:studio_core/redesign/rd_design.dart';
 import 'package:studio_core/redesign/rd_ui.dart';
 
 import 'layout_check.dart';
+
+/// Tasarımdaki örnek durum: kayıtlı araçlar, son açılanlar, kullanım günlüğü.
+const _favs = ['uyg-hesap-makinesi', 'uyg-birim-cevirici', 'uyg-kronometre', 'uyg-cetvel-ve-olcum', 'uyg-su-terazisi'];
+const _recent = ['uyg-kronometre', 'uyg-cetvel-ve-olcum', 'uyg-birim-cevirici', 'uyg-hesap-makinesi'];
+
+/// Paketli yazı tipi (Fira Sans) test ortamında da gerçek glif çizsin.
+Future<void> _loadFira() async {
+  final l = FontLoader('RdFira');
+  for (final f in Directory('assets/fonts').listSync().whereType<File>().where((f) => f.path.endsWith('.ttf'))) {
+    l.addFont(Future.value(ByteData.sublistView(f.readAsBytesSync())));
+  }
+  await l.load();
+}
 
 final _key = GlobalKey();
 
@@ -44,6 +58,7 @@ void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
     await loadRealFonts();
+    await _loadFira();
     for (final ch in ['xyz.luan/audioplayers', 'xyz.luan/audioplayers.global']) {
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockMethodCallHandler(MethodChannel(ch), (call) async => null);
@@ -56,7 +71,18 @@ void main() {
     addTearDown(tester.view.reset);
     final cfg = hub.hubConfig;
     final s = AppServices(hubId: cfg.hubId, backend: MemoryBackend(), ads: NoAdsService(), purchases: NoPurchaseService());
+    final now = DateTime.now();
+    await s.backend.write('${cfg.hubId}.rd.log', jsonEncode([
+      for (var i = 0; i < _recent.length * 3; i++)
+        {'id': _recent[i % _recent.length], 't': now.subtract(Duration(hours: i * 7)).millisecondsSinceEpoch, 'sec': 60 + i * 37},
+    ]));
     await s.load();
+    for (final id in _favs) {
+      if (cfg.tool(id) != null) await s.toggleFavorite(id);
+    }
+    for (final id in _recent.reversed) {
+      if (cfg.tool(id) != null) await s.touchRecent(id);
+    }
     await s.setConsent(false);
     await s.setLanguage('tr');
     final design = rdDesignFor(cfg.hubId)!;
@@ -64,8 +90,8 @@ void main() {
     // Test ortamında tema yazıları da gerçek yazı tipiyle çizilsin.
     final base = buildStudioTheme(style.look);
     final theme = base.copyWith(
-      textTheme: base.textTheme.apply(fontFamily: 'Roboto'),
-      primaryTextTheme: base.primaryTextTheme.apply(fontFamily: 'Roboto'),
+      textTheme: base.textTheme.apply(fontFamily: design.appArt?.font ?? 'Roboto'),
+      primaryTextTheme: base.primaryTextTheme.apply(fontFamily: design.appArt?.font ?? 'Roboto'),
     );
     final tools = <AppTool>[
       for (final id in cfg.featured)
@@ -95,8 +121,12 @@ void main() {
         onStart: () {},
       ),
     )));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
     await _shot(tester, '01_Giris');
     await tester.pumpWidget(app(AppHubShell(config: cfg, services: s, lang: 'tr')));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 800)));
+    await tester.pump();
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
     await _shot(tester, '02_Ana_Sayfa');
     final ctx = tester.element(find.byKey(const ValueKey('rd-shell')));
     const screens = [
@@ -113,7 +143,9 @@ void main() {
       await rdAppDebugOpen(ctx, 'home');
       await tester.pump();
       await rdAppDebugOpen(ctx, sc.$1);
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
       await _shot(tester, sc.$2);
       tester.takeException();
     }
