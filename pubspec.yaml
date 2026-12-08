@@ -13,12 +13,12 @@ dependencies:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 9b8ee48e07f4ff2468ef097cdbbefb49ab67ccaf
+      ref: 7146635da55d7b996a521789adef66d8570d15f5
   # Araçların ortak motoru
   arac_motoru:
     git:
       url: https://github.com/taktemurr-ops/arac-motoru
-      ref: 28afcea67ed66add169e43736605b44f7bc34e74
+      ref: 732d08725cfcc2ded84cb6b13de06067a43a22bf
   # Merkezdeki araçlar (her biri kendi deposunda)
   uyg_hesap_makinesi:
     git:
@@ -305,11 +305,11 @@ dependency_overrides:
   studio_core:
     git:
       url: https://github.com/taktemurr-ops/studio-core
-      ref: 9b8ee48e07f4ff2468ef097cdbbefb49ab67ccaf
+      ref: 7146635da55d7b996a521789adef66d8570d15f5
   arac_motoru:
     git:
       url: https://github.com/taktemurr-ops/arac-motoru
-      ref: 28afcea67ed66add169e43736605b44f7bc34e74
+      ref: 732d08725cfcc2ded84cb6b13de06067a43a22bf
 
 dev_dependencies:
   flutter_test:
